@@ -64,8 +64,14 @@ To update kaiHEN without restarting the console:
    to the loader crashes. The fresh hbmenu talks to the new HEN/RO, and
    `sdmc:/kaihen/hen-reload.txt` has the report.
 
-To reload only the plugins (e.g. after updating a plugin `.nso` in
-`sdmc:/kaihen/plugins/`), launch the app and press **Y** instead.
+To reload only the plugins (e.g. after updating a plugin `.nso` at
+`sdmc:/kaihen/plugins/<name>/<name>.nso`), launch the app and press **Y**
+instead. Fallback: a loose `<name>.nso` dropped directly in
+`sdmc:/kaihen/plugins/` also works — kaiHEN auto-migrates it into
+`sdmc:/kaihen/plugins/<name>/` at boot, on a HEN reload, or when the plugin
+is started, before restarting it. (Older kaiHEN builds wrote packages to
+`sdmc:/kaihen/plugin-packages/`; current builds write `<name>.nsp` next to
+the `.nso` in its folder and remove that legacy folder at boot.)
 
 ## Building
 
