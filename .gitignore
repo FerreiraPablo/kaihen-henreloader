@@ -1,0 +1,15 @@
+# Build output
+build/
+*.elf
+*.nro
+*.nacp
+*.o
+*.d
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
