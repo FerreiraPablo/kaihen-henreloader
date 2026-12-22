@@ -18,9 +18,13 @@ needed.
   back into the loader crashes, because the old hbmenu's sessions belonged to
   the old HEN. The result of
   every reload is written to `sdmc:/kaihen/hen-reload.txt`.
-- **[Y] Reload plugins only** — force-restarts all currently running plugins
-  (commands 100–102), e.g. after replacing a plugin `.nso` on the SD card,
-  without touching HEN/RO.
+- **Plugin list + individual restart** — running plugins are listed
+  individually (**Up**/**Down** to select). **[Y]** gracefully restarts the
+  selected plugin (action *Restart*, command 100), **[B]** force-restarts it.
+  Plugins whose `toolbox.json` sets `"requires_reboot": true` are shown as
+  **[STATIC]** and are blocked from both actions (and block a full HEN reload
+  while running): they have no safe shutdown, so reboot the console instead.
+  Plugins whose process state is unknown are likewise blocked.
 - **[X] Cancel a waiting reload** — shown only while a reload is actually
   waiting (`GetReloadStatus` phase *Waiting*), command 106.
 - **[+] Exit** — back to hbmenu (only before a reload has handed over).
@@ -64,9 +68,10 @@ To update kaiHEN without restarting the console:
    to the loader crashes. The fresh hbmenu talks to the new HEN/RO, and
    `sdmc:/kaihen/hen-reload.txt` has the report.
 
-To reload only the plugins (e.g. after updating a plugin `.nso` at
-`sdmc:/kaihen/plugins/<name>/<name>.nso`), launch the app and press **Y**
-instead. Fallback: a loose `<name>.nso` dropped directly in
+To reload only one plugin (e.g. after updating its `.nso` at
+`sdmc:/kaihen/plugins/<name>/<name>.nso`), launch the app, select it with
+**Up**/**Down**, and press **Y** (graceful) or **B** (force). **[STATIC]**
+plugins cannot be restarted this way — reboot the console instead. Fallback: a loose `<name>.nso` dropped directly in
 `sdmc:/kaihen/plugins/` also works — kaiHEN auto-migrates it into
 `sdmc:/kaihen/plugins/<name>/` at boot, on a HEN reload, or when the plugin
 is started, before restarting it. (Older kaiHEN builds wrote packages to
