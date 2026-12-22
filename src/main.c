@@ -461,20 +461,17 @@ static void restart_selected_plugin(u32 action) {
     draw_ui(msg);
 }
 
-// There is no way back to the loader/hbmenu after a reload (its sessions
-// belonged to the old HEN), and exiting via [A]/[+] into the loader crashes
-// for the same reason. So tell the user to leave via the HOME button to the
-// HOME Menu and restart hbmenu from there, and wait here until the system
-// ends this app (applet exit request); never exit on a button press.
+// After a reload the old loader/hbmenu sessions are gone, so the app
+// cannot go back to them. It does nothing from here except tell the user
+// to restart the homebrew launcher, and waits until the system ends it
+// (applet exit request when the user leaves via the HOME Menu).
 static void show_close_and_reopen_hbmenu(void) {
     consoleClear();
     printf("==================================================\n");
     printf("       HenReloader - HEN reload done\n");
     printf("==================================================\n\n");
-    printf("  Press the HOME button to go to the HOME Menu,\n");
-    printf("  then restart the homebrew menu\n");
-    printf("  (launch a game holding R).\n\n");
-    printf("  Do not press [A] or [+] to exit - that crashes.\n");
+    printf("  Restart the homebrew launcher to continue\n");
+    printf("  (press HOME, then launch a game holding R).\n");
     consoleUpdate(NULL);
     while (appletMainLoop()) {
         svcSleepThread(100000000ULL);

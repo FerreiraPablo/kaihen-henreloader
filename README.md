@@ -13,11 +13,9 @@ needed.
 
 - **[A] Reload HEN+RO** — replaces the running HEN and RO with the ones in
   `sdmc:/kaihen/bin/` (HEN homebrew command 107). After the handover the app
-  tells you to press the **HOME** button to go to the HOME Menu and restart
-  hbmenu from there (launch a game holding **R**) — exiting with **A**/**[+]**
-  back into the loader crashes, because the old hbmenu's sessions belonged to
-  the old HEN. The result of
-  every reload is written to `sdmc:/kaihen/hen-reload.txt`.
+  does nothing further except tell you to restart the homebrew launcher
+  (press **HOME**, then launch a game holding **R**). The result of every
+  reload is written to `sdmc:/kaihen/hen-reload.txt`.
 - **Plugin list + individual restart** — running plugins are listed
   individually (**Up**/**Down** to select). **[Y]** gracefully restarts the
   selected plugin (action *Restart*, command 100), **[B]** force-restarts it.
@@ -62,10 +60,9 @@ To update kaiHEN without restarting the console:
    `sdmc:/kaihen/bin/ro/main`). The app checks both files are present before
    doing anything.
 2. Launch **Hen Reloader** from hbmenu and press **A**.
-3. Wait for the handover, then follow the on-screen instruction: press the
-   **HOME** button to go to the HOME Menu and restart hbmenu from there
-   (launch a game holding **R**). Do not exit with **A**/**[+]** — returning
-   to the loader crashes. The fresh hbmenu talks to the new HEN/RO, and
+3. Wait for the handover. The app then does nothing further — restart the
+   homebrew launcher to continue (press **HOME**, then launch a game holding
+   **R**). The fresh hbmenu talks to the new HEN/RO, and
    `sdmc:/kaihen/hen-reload.txt` has the report.
 
 To reload only one plugin (e.g. after updating its `.nso` at
@@ -87,7 +84,7 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
 This compiles `src/main.c`, generates the NACP (name *Hen Reloader*, author
-*FerreirPablo*, version 1.0.0) with `nacptool`, and packs `HenReloader.nro`
+*FerreirPablo*, version 1.1.0) with `nacptool`, and packs `HenReloader.nro`
 with the embedded `icon.jpg`. `.\build.ps1 -Clean` removes build output.
 
 ## Project structure

@@ -24,7 +24,7 @@ Set-Location $scriptDir
 $target = "HenReloader"
 $appName = "Hen Reloader"
 $appAuthor = "FerreirPablo"
-$appVersion = "1.0.0"
+$appVersion = "1.1.0"
 
 if ($Clean) {
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue build, "$target.nro"
